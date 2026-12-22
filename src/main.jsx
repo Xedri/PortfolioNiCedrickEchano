@@ -32,6 +32,7 @@ const sectionIds = {
   "22:263": "web", "18:191": "automation-strip", "18:197": "automation", "29:612": "contact", "29:621": "footer"
 };
 const email = "mailto:echanocedrick@gmail.com";
+const gmailCompose = "https://mail.google.com/mail/?view=cm&fs=1&to=echanocedrick%40gmail.com";
 const projectLinks = {
   threeStack: "https://threestack-website.echanocedrick.workers.dev",
   impact: "https://impact-travel-asia.onrender.com",
@@ -56,7 +57,7 @@ const videoSlots = new Set(["15:93","15:94","15:95","18:179","18:181","18:185","
 const bulletIds = new Set(Array.from({length:11},(_,i)=>`15:${56+i}`));
 const linkedText = {
   "36:65":"#web", "36:68":"#web", "36:71":"#automation", "36:74":"#video",
-  "36:84":email, "36:87":email, "15:43":"#about", "15:107":"#creatives",
+  "36:84":email, "36:87":gmailCompose, "15:43":"#about", "15:107":"#creatives",
   "27:452":"#video", "29:608":"#web", "18:192":"#automation", "18:257":email,
   "24:326": projectLinks.threeStack, "24:319": projectLinks.impact,
   "29:615":email, "29:619":projectLinks.facebook, "29:617":projectLinks.gumroad, "29:618":projectLinks.telegram, "29:616":projectLinks.instagram, "contact-upwork":projectLinks.upwork, "49:2522":"#home"
@@ -64,7 +65,7 @@ const linkedText = {
 const linkedAssets = {"15:72":"#video","53:3568":"#video","53:3567":"#web","53:3574":"#creatives",
   "49:2220":projectLinks.threeStack,
   "49:2211":projectLinks.impact, "18:255":email,
-  "36:86":email,"36:64":"#web","36:67":"#web","36:70":"#automation","36:73":"#video"};
+  "36:86":gmailCompose,"36:64":"#web","36:67":"#web","36:70":"#automation","36:73":"#video"};
 const headIds = new Set(["36:58","15:67","24:408","15:98","18:167","24:288","24:316","18:200","29:613"]);
 const decorativeText = new Set(["36:59","15:68"]);
 const assetAlt = { "36:56":"Cedrick Echano in his graduation gown", "18:198":"AI automation workflow in n8n", ...previews };
@@ -245,7 +246,7 @@ function Artwork({n,root,onPreview,onUnavailable}) {
   const image=<img src={assetURL(n)} alt={assetAlt[n.id]||""} draggable="false" loading={root.id==="36:53"?"eager":"lazy"} style={{width:"100%",height:"100%",objectFit:"fill"}} />;
   const klass=`layer artwork ${href||isPreview||missing?"is-action":""} ${missing?"video-motion":""} ${posterTitles[n.id]?"poster-layer":""} ${webThumbnails.has(n.id)?"project-thumbnail":isPreview||n.id==="36:56"?"hover-picture":""}`;
   const attrs={style,className:klass,"data-layer":n.id,"data-animate":isPreview?"image":undefined};
-  if(href)return <ExternalLink {...attrs} href={href} aria-label={href.startsWith("#")?`Go to ${href.slice(1)}`:href===email?"Contact Cedrick":"Open project website"}>{image}</ExternalLink>;
+  if(href)return <ExternalLink {...attrs} href={href} aria-label={href.startsWith("#")?`Go to ${href.slice(1)}`:href===gmailCompose?"Open Gmail to contact Cedrick":href===email?"Contact Cedrick":"Open project website"}>{image}</ExternalLink>;
   if(isPreview)return <button {...attrs} aria-label={`Preview ${previews[n.id]}`} onClick={()=>onPreview(n,previews[n.id])}>{image}</button>;
   if(missing)return <button {...attrs} aria-label="Video slot — media not added" onClick={()=>onUnavailable("This video slot is part of the original Figma design. Add your own video file before publishing.")}>{image}</button>;
   return <div {...attrs}>{image}</div>;
@@ -320,7 +321,7 @@ function MobilePortfolio({onPreview,onUnavailable}) {
   const go=(id,txt)=><a href={`#m-${id}`}>{txt}</a>;
   return <main className="mobile-portfolio" aria-label="Portfolio">
     <section className="m-hero" id="m-home">
-      <header><div><b>{copy("36:83")}</b><a href={email}>{copy("36:84")}</a></div><a className="pill" href={email}>Open for Work</a></header>
+      <header><div><b>{copy("36:83")}</b><a href={email}>{copy("36:84")}</a></div><ExternalLink className="pill" href={gmailCompose}>Open for Work</ExternalLink></header>
       <div className="m-hero-art">
         <div className="m-collage">{["36:76","36:77","36:78","36:79","36:80"].map(id=><MobileImage key={id} id={id} onPreview={onPreview}/>)}</div>
         <MobileImage id="36:56" className="m-portrait" alt="Cedrick Echano in his graduation gown"/>
