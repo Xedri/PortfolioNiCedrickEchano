@@ -295,19 +295,44 @@ const upworkContact={
 
 function DesktopCanvas({onPreview,onUnavailable}) {
   const ref=useRef(null);
-  const [scale,setScale]=useState(1);
+  const [viewport,setViewport]=useState({width:ROOT_WIDTH,height:1024});
   useLayoutEffect(()=>{
     const el=ref.current;if(!el)return;
-    const observer=new ResizeObserver(()=>{if(el.clientWidth>0)setScale(el.clientWidth/ROOT_WIDTH)});
-    observer.observe(el); if(el.clientWidth)setScale(el.clientWidth/ROOT_WIDTH); return ()=>observer.disconnect();
+    const measure=()=>{
+      const width=el.clientWidth;
+      const height=document.documentElement.clientHeight||window.innerHeight;
+      if(!width||!height)return;
+      setViewport(previous=>previous.width===width&&previous.height===height?previous:{width,height});
+    };
+    const observer=new ResizeObserver(measure);
+    observer.observe(el);
+    window.addEventListener("resize",measure);
+    measure();
+    return ()=>{observer.disconnect();window.removeEventListener("resize",measure);};
   },[]);
+  const scale=viewport.width/ROOT_WIDTH;
   return <main ref={ref} className="desktop-canvas" aria-label="Portfolio">
-    {design.roots.map(r=><section className="frame-shell" key={r.id} id={sectionIds[r.id]} data-section={sectionIds[r.id]} style={{height:(r.displayHeight??r.height)*scale}}>
-      <div className={`figma-frame frame-${r.id.replace(":","-")}`} data-frame={r.id} style={{width:r.width,height:r.height,transform:`scale(${scale})`,...backgrounds(r)}}>
-        {r.id==="18:173"?<VideoReel onPreview={onPreview}/>:(r.children||[]).map(n=><Layer key={n.id} n={n} root={r} onPreview={onPreview} onUnavailable={onUnavailable}/>)}
-        {r.id==="29:612"&&<FigmaText n={upworkContact} root={r} onUnavailable={onUnavailable}/>}
-      </div>
-    </section>)}
+    {design.roots.map(r=>{
+      const isHero=r.id==="36:53";
+      // Fit the intro to both viewport dimensions without distorting any art,
+      // text, or interactive element. Other sections retain width-based scale.
+      const displayHeight=r.displayHeight??r.height;
+      const frameScale=isHero?Math.min(scale,viewport.height/displayHeight):scale;
+      const centeredLeft=isHero?Math.max(0,(viewport.width-r.width*frameScale)/2):0;
+      const heroHeader=isHero?node("36:81"):null;
+      const heroTexture=isHero?node("36:88"):null;
+      const children=isHero?(r.children||[]).filter(n=>n.id!=="36:81"&&n.id!=="36:88"):(r.children||[]);
+      return <section className="frame-shell" key={r.id} id={sectionIds[r.id]} data-section={sectionIds[r.id]} style={{height:displayHeight*frameScale,...(isHero?backgrounds(r):{})}}>
+        {heroHeader&&<div className="figma-frame" aria-hidden="true" style={{width:r.width,height:r.height,transform:`scale(${scale},${frameScale})`,pointerEvents:"none"}}>
+          <Layer n={heroHeader} root={r} onPreview={onPreview} onUnavailable={onUnavailable}/>
+        </div>}
+        <div className={`figma-frame frame-${r.id.replace(":","-")}`} data-frame={r.id} style={{left:centeredLeft,width:r.width,height:r.height,transform:`scale(${frameScale})`,...(isHero?{}:backgrounds(r))}}>
+          {r.id==="18:173"?<VideoReel onPreview={onPreview}/>:children.map(n=><Layer key={n.id} n={n} root={r} onPreview={onPreview} onUnavailable={onUnavailable}/>)}
+          {r.id==="29:612"&&<FigmaText n={upworkContact} root={r} onUnavailable={onUnavailable}/>}
+        </div>
+        {heroTexture&&<img src={assetURL(heroTexture)} data-layer={heroTexture.id} alt="" aria-hidden="true" draggable="false" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"fill",pointerEvents:"none",userSelect:"none"}}/>}
+      </section>;
+    })}
   </main>;
 }
 
