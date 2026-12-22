@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPACT Travel Asia — Discover. Book. Travel.</title>
+  <meta name="description" content="IMPACT Travel Asia — condo stays, tourist spots, car and motorcycle rentals, all in one place." />
+
+  <!-- apply the saved/system theme before first paint to avoid a flash -->
+  
+
+  <link rel="icon" type="image/png" href="public/assets/images/brand_compass_logo.png" />
+  
+  
+  
+  <link rel="stylesheet" href="public/assets/css/style.css?v=" />
+<style>#searchForm{max-width:960px;width:min(96%,960px);flex-wrap:wrap;height:auto;border-radius:18px;padding:12px;gap:8px}#searchForm label{display:grid;text-align:left;color:#183b3b;background:#fff;border-radius:7px;padding:3px 8px;font:600 12px/1.4 system-ui}#searchForm label input{color:#163335;background:white;min-width:0;width:auto;max-width:145px;font:500 15px/1.4 system-ui;border:0}#searchForm input[type=number]{width:72px}#searchInput{min-width:150px}@media(max-width:680px){#searchForm #searchInput{flex:1 1 70%}#searchForm label{flex:1}#searchForm label input{width:100%}#searchForm button{width:100%}}</style><meta name="robots" content="noindex,nofollow"><style>html{color-scheme:light}.reveal,[data-reveal]{opacity:1!important;transform:none!important;visibility:visible!important}.preview-strip{position:relative;background:#103e3d;color:#e4f7f4;font:600 12px/1.5 system-ui,sans-serif;text-align:center;padding:8px 14px;z-index:100}a[aria-disabled=true],button:disabled{cursor:default}.nav-toggle{display:none!important}button:disabled{opacity:1}</style></head>
+<body><div class="preview-strip">Read-only portfolio preview · original Impact Travel Asia frontend</div>
+
+  <!-- ======================= HEADER / NAV ======================= -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="nav-brand" aria-label="IMPACT Travel Asia home">
+        <span class="nav-logo">
+          <img src="public/assets/images/brand_compass_logo.png" alt="IMPACT Travel Asia compass logo" width="44" height="44" />
+        </span>
+        <span class="nav-wordmark">
+          <strong>IMPACT</strong>
+          <span>TRAVEL&nbsp;ASIA</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link is-active">Home</a></li>
+        <li><a href="#explore" class="nav-link">Explore</a></li>
+        <li><a aria-disabled="true" class="nav-link">Packages</a></li>
+        <li><a aria-disabled="true" class="nav-link">Manage booking</a></li>
+        <li class="nav-drop">
+          <a aria-disabled="true" class="nav-link nav-drop-toggle" aria-haspopup="true">
+            Bookings
+            <svg class="nav-drop-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <ul class="nav-drop-menu" aria-label="Booking categories">
+            <li><a class="nav-drop-link" aria-disabled="true">Condo Booking</a></li>
+            <li><a class="nav-drop-link" aria-disabled="true">Tourist Spot Booking</a></li>
+            <li><a class="nav-drop-link" aria-disabled="true">Car Rental Booking</a></li>
+            <li><a class="nav-drop-link" aria-disabled="true">Motorcycle Booking</a></li>
+            <li class="nav-drop-sep" aria-hidden="true"></li>
+            <li><a class="nav-drop-link" aria-disabled="true">All Bookings</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button disabled type="button" class="btn btn-login" data-open-modal="loginModal">
+          <span class="btn-login-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+          </span>
+          Login&nbsp;/&nbsp;Sign&nbsp;Up
+        </button>
+        <button disabled type="button" class="nav-theme" id="navTheme" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <button disabled type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#explore" class="mobile-link">Explore</a>
+      <a aria-disabled="true" class="mobile-link">Packages</a>
+      <a aria-disabled="true" class="mobile-link">Manage booking</a>
+      <span class="mobile-caption">Bookings</span>
+      <a aria-disabled="true" class="mobile-link">Condo Booking</a>
+      <a aria-disabled="true" class="mobile-link">Tourist Spot Booking</a>
+      <a aria-disabled="true" class="mobile-link">Car Rental Booking</a>
+      <a aria-disabled="true" class="mobile-link">Motorcycle Booking</a>
+      <a aria-disabled="true" class="mobile-link">All Bookings</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= HERO ======================= -->
+    <section class="hero" id="home">
+      <div class="hero-inner container">
+        <h1 class="hero-title reveal">
+          Discover. Book. Travel.<br />
+          <span>All in One Place.</span>
+        </h1>
+        <p class="hero-sub reveal">
+          Condo stays, breathtaking tourist spots, rent cars and
+          motorcycles &ndash; all at your fingertips.
+        </p>
+
+        <!-- ============ DESTINATION SEARCH BAR ============ -->
+        <form class="search-bar reveal" id="searchForm" role="search" aria-label="Destination search">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+          <input type="search" id="searchInput" name="q" placeholder="Search destination, condo, or vehicle..." autocomplete="off" />
+          <label>From<input type="date" required name="start" value="" min=""></label><label>Until<input type="date" required name="end" value=""></label><label>Guests / units<input type="number" name="qty" min="1" max="15" value="1" required></label><button disabled type="submit" class="btn btn-search">Check availability</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================= BOOKING CATEGORIES ======================= -->
+    <section class="categories" id="explore" aria-label="Booking categories">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>What Would You Like to Book?</h2>
+          <p>Pick a category below to start your booking.</p>
+        </div>
+
+        <div class="category-grid">
+          <a aria-disabled="true" class="category-card reveal" data-booking="Condo Booking" data-icon="condo">
+            <img src="public/assets/images/02_condo_booking.jpg" alt="Condo Booking — Stay in comfort" loading="lazy" />
+            <span class="card-label" aria-hidden="true">
+              <strong>Condo Booking</strong>
+              <small>Book Now</small>
+            </span>
+          </a>
+          <a aria-disabled="true" class="category-card reveal" data-booking="Tourist Spot Booking" data-icon="spot">
+            <img src="public/assets/images/03_tourist_spot_booking.jpg" alt="Tourist Spot Booking — Explore more" loading="lazy" />
+            <span class="card-label" aria-hidden="true">
+              <strong>Tourist Spot Booking</strong>
+              <small>Book Now</small>
+            </span>
+          </a>
+          <a aria-disabled="true" class="category-card reveal" data-booking="Car Rental Booking" data-icon="car">
+            <img src="public/assets/images/04_car_rental.jpg" alt="Car Rental Booking — Drive your journey" loading="lazy" />
+            <span class="card-label" aria-hidden="true">
+              <strong>Car Rental Booking</strong>
+              <small>Book Now</small>
+            </span>
+          </a>
+          <a aria-disabled="true" class="category-card reveal" data-booking="Motorcycle Booking" data-icon="moto">
+            <img src="public/assets/images/05_motorcycle_booking.jpg" alt="Motorcycle Booking — Ride freely" loading="lazy" />
+            <span class="card-label" aria-hidden="true">
+              <strong>Motorcycle Booking</strong>
+              <small>Book Now</small>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= EXPLORE DESTINATIONS ======================= -->
+    <section class="explore" id="browse" aria-label="Explore destinations" hidden>
+      <div class="container">
+        <div class="explore-head reveal">
+          <div class="explore-title">
+            <h2>Explore, Discover &amp; Book</h2>
+            <p>Find places to stay, exciting destinations to visit, and vehicles to ride—all in one place. Your next adventure starts here!</p>
+          </div>
+          <div class="explore-view-toggle" role="group" aria-label="Change layout">
+            <button disabled type="button" class="explore-view-btn is-active" data-explore-view="grid" aria-label="Grid view" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+            </button>
+            <button disabled type="button" class="explore-view-btn" data-explore-view="list" aria-label="List view" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="3" height="3" rx="1"/><rect x="3" y="10.5" width="3" height="3" rx="1"/><rect x="3" y="16" width="3" height="3" rx="1"/><path d="M9.5 6.5H21M9.5 12H21M9.5 17.5H21"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="explore-tabs" id="exploreTabs" role="tablist" aria-label="Filter listings"></div>
+        <div class="explore-grid" id="exploreGrid"></div>
+        <p class="search-empty" id="searchEmpty" hidden>No listings matched your search. <button disabled type="button" class="link-btn" id="resetSearch">Show all</button></p>
+        <div class="explore-cta reveal">
+          <a aria-disabled="true" class="btn btn-primary">
+            View All Booking Categories
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= WHY CHOOSE US ======================= -->
+    <section class="why-us" id="about">
+      <div class="container why-grid">
+        <div class="why-intro reveal">
+          <h2>Why Choose <span class="text-teal">IMPACT</span> Travel Asia?</h2>
+          <p>Your trusted travel partner for a seamless and unforgettable journey.</p>
+          <button disabled type="button" class="btn btn-primary" id="learnMoreBtn">Learn More</button>
+        </div>
+
+        <div class="why-benefits reveal">
+          <div class="benefit">
+            <span class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 15.3 13 11.6V4.1a1.4 1.4 0 0 0-2.8 0v7.5l-8.4 3.7a.7.7 0 0 0 .3 1.4l8.1-1.5v5.2l-2.3 1.4a.7.7 0 0 0 .6 1.3l3-.4 3 .4a.7.7 0 0 0 .6-1.3l-2.3-1.4v-5.2l8.1 1.5a.7.7 0 0 0 .5-1.4Z"/></svg>
+            </span>
+            <h3>Easy Booking</h3>
+            <p>Reserve in just a few taps.</p>
+          </div>
+          <div class="benefit">
+            <span class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4.5 4.7v5.6c0 4.7 3.2 9 7.5 10.7 4.3-1.7 7.5-6 7.5-10.7V4.7L12 2Zm-1.2 13.4-3-3 1.2-1.2 1.8 1.8 4.4-4.4 1.2 1.2-5.6 5.6Z"/></svg>
+            </span>
+            <h3>Safe &amp; Secure Transactions</h3>
+            <p>Your payments are protected.</p>
+          </div>
+          <div class="benefit">
+            <span class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a8 8 0 0 0-8 8v4.5A2.5 2.5 0 0 0 6.5 18H8v-6H6a6 6 0 0 1 12 0h-2v6h1.5A2.5 2.5 0 0 0 20 15.5V11a8 8 0 0 0-8-8Zm-4 15.5A2.5 2.5 0 0 0 10.5 21h1a1 1 0 0 0 0-2h-1a.5.5 0 0 1-.5-.5V18h-2v.5Z"/></svg>
+            </span>
+            <h3>24/7 Support</h3>
+            <p>We're always here to help.</p>
+          </div>
+          <div class="benefit">
+            <span class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            </span>
+            <h3>Explore More</h3>
+            <p>Discover hidden gems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ADVENTURE PROMO BANNER ======================= -->
+    <section class="adventure">
+      <div class="container">
+        <div class="adventure-banner reveal" id="adventureBanner">
+          <img src="public/assets/images/10_adventure_promo_banner.jpg"
+               alt="Your Next Adventure Awaits! Book now and experience the best of the Philippines."
+               class="adventure-img" loading="lazy" />
+          <!-- Clickable area over the baked-in "Start Exploring" button -->
+          <button disabled type="button" class="adventure-hit" id="adventureCta" aria-label="Start Exploring — browse listings"></button>
+          <!-- Mobile layout: readable overlay text + real button -->
+          <div class="adventure-mobile">
+            <h3>Your Next Adventure Awaits!</h3>
+            <p>Book now and experience the best of the Philippines.</p>
+            <button disabled type="button" class="btn btn-primary" id="adventureCtaMobile">Start Exploring</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TESTIMONIALS ======================= -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>What Our Travelers Say</h2>
+          <p>Real stories from real travelers.</p>
+        </div>
+
+        <div class="testimonial-grid">
+          <figure class="testimonial-card reveal">
+            <div class="stars" aria-label="Rated 5 out of 5">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            </div>
+            <blockquote>&ldquo;Booking with IMPACT Travel Asia was so easy! Our trip was perfect!&rdquo;</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">MS</span>
+              <span><strong>Maria Santos</strong><small>Traveler</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-card reveal">
+            <div class="stars" aria-label="Rated 5 out of 5">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            </div>
+            <blockquote>&ldquo;Great service and amazing destinations. Highly recommended!&rdquo;</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">JR</span>
+              <span><strong>John Reyes</strong><small>Traveler</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-card reveal">
+            <div class="stars" aria-label="Rated 5 out of 5">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            </div>
+            <blockquote>&ldquo;From condo to motorcycle rental, everything in one place!&rdquo;</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">AC</span>
+              <span><strong>Anna Cruz</strong><small>Traveler</small></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer" id="help">
+    <div class="footer-waves" aria-hidden="true">
+      <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path d="M0,70 C120,30 260,20 420,45 C580,70 700,95 880,80 C1060,65 1200,30 1440,55 L1440,110 L0,110 Z" fill="#0a4a58"/>
+        <path d="M0,88 C160,55 340,60 520,78 C700,96 900,98 1080,80 C1240,64 1350,70 1440,82 L1440,110 L0,110 Z" fill="#073b50"/>
+        <path d="M160,88 L240,40 L320,88 Z" fill="#0d5464" opacity=".55"/>
+        <path d="M230,88 L320,30 L410,88 Z" fill="#0a4a58" opacity=".5"/>
+        <path d="M1030,90 L1120,35 L1210,90 Z" fill="#0d5464" opacity=".5"/>
+        <path d="M1120,90 L1200,50 L1280,90 Z" fill="#0a4a58" opacity=".55"/>
+      </svg>
+    </div>
+
+    <div class="footer-body">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-brand">
+            <span class="nav-logo">
+              <img src="public/assets/images/brand_compass_logo.png" alt="IMPACT Travel Asia compass logo" width="44" height="44" />
+            </span>
+            <span class="nav-wordmark">
+              <strong>IMPACT</strong>
+              <span>TRAVEL&nbsp;ASIA</span>
+            </span>
+          </a>
+          <p class="footer-tagline">Discover. Book. Travel.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Quick links">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#explore">Explore</a>
+          <a href="#about">About</a>
+          <a href="#help">Help</a>
+        </nav>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <a aria-disabled="true">hello@impacttravelasia.com</a>
+          <a aria-disabled="true">+63 912 345 6789</a>
+          <p>Manila, Philippines</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-row">
+            <a aria-disabled="true" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.6V13h2.7v8h3.2Z"/></svg>
+            </a>
+            <a aria-disabled="true" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.3c2.6 0 2.9 0 3.9.1 2.6.1 3.8 1.4 3.9 3.9 0 1 0 1.3 0 3.7s0 2.7-.1 3.9c-.1 2.5-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.9.1s-2.9 0-3.9-.1c-2.6-.1-3.8-1.4-3.9-3.9C4 17 4 16.7 4 12s0-2.7.1-3.7c.1-2.5 1.3-3.8 3.9-3.9 1-.1 1.3-.1 3.9-.1Zm0 3.6a4.1 4.1 0 1 0 0 8.2 4.1 4.1 0 0 0 0-8.2Zm0 6.8a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Zm5.3-7a1 1 0 1 0 0-1.9 1 1 0 0 0 0 1.9Z"/></svg>
+            </a>
+            <a aria-disabled="true" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z"/></svg>
+            </a>
+            <a aria-disabled="true" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.1 1.7 3.4 3.9 3.5v3c-1.5 0-2.8-.4-3.9-1.2v6.5a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3Z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p>&copy; 2026 IMPACT Travel Asia. All rights reserved.</p>
+          <div class="footer-legal">
+            <a href="#" data-open-modal="privacyModal">Privacy Policy</a>
+            <a href="#" data-open-modal="termsModal">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= LOGIN / SIGN UP SIDE PANEL ======================= -->
+  <div class="modal-backdrop auth-backdrop" id="loginModal" hidden>
+    <aside class="side-panel" role="dialog" aria-modal="true" aria-labelledby="authPanelTitle">
+      <button disabled type="button" class="panel-close" data-close-modal aria-label="Close panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <div class="panel-hero">
+        <img class="panel-logo" src="public/assets/images/brand_compass_logo.png" alt="" width="64" height="64" />
+        <h2 id="authPanelTitle">Welcome back</h2>
+        <p id="authPanelSub">Log in to pick up where you left off.</p>
+      </div>
+
+      <div class="panel-body">
+        <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Login or sign up">
+          <span class="auth-tab-glider" aria-hidden="true"></span>
+          <button disabled type="button" class="auth-tab is-active" id="loginTab" role="tab" aria-selected="true" aria-controls="loginForm">Login</button>
+          <button disabled type="button" class="auth-tab" id="signupTab" role="tab" aria-selected="false" aria-controls="signupForm" tabindex="-1">Sign Up</button>
+        </div>
+
+        <p class="auth-error" id="authError" role="alert" hidden></p>
+
+        <form class="auth-form" id="loginForm" role="tabpanel" aria-labelledby="loginTab">
+          <label class="field">
+            <span class="field-label">Email</span>
+            <span class="field-control">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m21 7.5-9 6-9-6"/></svg>
+              <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required data-autofocus />
+            </span>
+          </label>
+          <label class="field">
+            <span class="field-label">Password</span>
+            <span class="field-control">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+              <input type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button disabled type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false">
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.4 0-10-7-10-7a17.6 17.6 0 0 1 4.9-5.8m3.2-1.5A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-2.1 3.1M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="m2.5 2.5 19 19"/></svg>
+              </button>
+            </span>
+          </label>
+          <div class="form-row">
+            <label class="check">
+              <input type="checkbox" name="remember" />
+              <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.8 4.6 4.6L19.5 6.6"/></svg></span>
+              Remember me
+            </label>
+            <a href="#" class="form-link" id="forgotLink">Forgot password?</a>
+          </div>
+          <button disabled type="submit" class="btn btn-primary btn-block auth-submit">Login</button>
+
+          <div class="demo-account" id="demoAccount">
+            <span class="demo-account-text">
+              <strong>Demo user</strong>
+              <code>demo@impacttravelasia.com</code>&nbsp;/&nbsp;<code>demo123</code>
+            </span>
+            <button disabled type="button" class="demo-fill" id="demoFill">Autofill</button>
+          </div>
+
+          <div class="demo-account demo-account-admin" id="demoAdminAccount">
+            <span class="demo-account-text">
+              <strong>Demo admin</strong>
+              <code>admin@impacttravelasia.com</code>&nbsp;/&nbsp;<code>admin123</code>
+            </span>
+            <button disabled type="button" class="demo-fill" id="adminFill">Autofill</button>
+          </div>
+        </form>
+
+        <form class="auth-form" id="signupForm" role="tabpanel" aria-labelledby="signupTab" hidden>
+          <label class="field">
+            <span class="field-label">Full Name</span>
+            <span class="field-control">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" name="name" placeholder="Juan Dela Cruz" autocomplete="name" required />
+            </span>
+          </label>
+          <label class="field">
+            <span class="field-label">Email</span>
+            <span class="field-control">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m21 7.5-9 6-9-6"/></svg>
+              <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required data-autofocus />
+            </span>
+          </label>
+          <label class="field">
+            <span class="field-label">Password</span>
+            <span class="field-control">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+              <input type="password" id="signupPassword" name="password" placeholder="Create a password" autocomplete="new-password" required minlength="8" />
+              <button disabled type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false">
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.4 0-10-7-10-7a17.6 17.6 0 0 1 4.9-5.8m3.2-1.5A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-2.1 3.1M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="m2.5 2.5 19 19"/></svg>
+              </button>
+            </span>
+          </label>
+          <div class="pw-meter" id="pwMeter" hidden>
+            <span class="pw-meter-track"><span class="pw-meter-fill" id="pwMeterFill" data-level="0"></span></span>
+            <span class="pw-meter-label" id="pwMeterLabel">Weak</span>
+          </div>
+          <label class="check terms">
+            <input type="checkbox" name="terms" required />
+            <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.8 4.6 4.6L19.5 6.6"/></svg></span>
+            <span class="check-text">I agree to the <a href="#" data-open-modal="termsModal">Terms of Service</a> and <a href="#" data-open-modal="privacyModal">Privacy Policy</a></span>
+          </label>
+          <button disabled type="submit" class="btn btn-primary btn-block auth-submit">Create Account</button>
+        </form>
+
+        <div class="auth-divider"><span>or continue with</span></div>
+
+        <div class="social-auth">
+          <button disabled type="button" class="social-btn" data-social="Google">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.09 3.57-5.16 3.57-8.81Z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.87-3c-1.07.72-2.44 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.27 14.28A7.2 7.2 0 0 1 4.89 12c0-.79.14-1.56.38-2.28V6.63H1.29a12 12 0 0 0 0 10.74l3.98-3.09Z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.35.61 4.6 1.8l3.42-3.42A11.98 11.98 0 0 0 12 0 12 12 0 0 0 1.29 6.63l3.98 3.09C6.22 6.88 8.87 4.77 12 4.77Z"/></svg>
+            Google
+          </button>
+          <button disabled type="button" class="social-btn" data-social="Facebook">
+            <svg viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.6V13h2.7v8h3.2Z"/></svg>
+            Facebook
+          </button>
+        </div>
+
+        <p class="panel-legal">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4.5 4.7v5.6c0 4.7 3.2 9 7.5 10.7 4.3-1.7 7.5-6 7.5-10.7V4.7L12 2Zm-1.2 13.4-3-3 1.2-1.2 1.8 1.8 4.4-4.4 1.2 1.2-5.6 5.6Z"/></svg>
+          Secured with 256-bit encryption
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ======================= GENERIC PREVIEW MODAL ======================= -->
+  <div class="modal-backdrop" id="previewModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+      <button disabled type="button" class="modal-close" data-close-modal aria-label="Close dialog">&times;</button>
+      <div id="previewContent"></div>
+    </div>
+  </div>
+
+  <!-- ======================= LEGAL MODALS ======================= -->
+  <div class="modal-backdrop" id="privacyModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+      <button disabled type="button" class="modal-close" data-close-modal aria-label="Close dialog">&times;</button>
+      <h3 id="privacyTitle">Privacy Policy</h3>
+      <p class="modal-text">This is a front-end demo. A full privacy policy describing how IMPACT Travel Asia collects, uses, and protects your data will be published here.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="termsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+      <button disabled type="button" class="modal-close" data-close-modal aria-label="Close dialog">&times;</button>
+      <h3 id="termsTitle">Terms of Service</h3>
+      <p class="modal-text">This is a front-end demo. The complete terms and conditions for using the IMPACT Travel Asia booking platform will be published here.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  
+  
+  
+</body>
+</html>
