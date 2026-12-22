@@ -39,7 +39,8 @@ const projectLinks = {
   facebook: "https://www.facebook.com/Kuromakhopiaa",
   gumroad: "https://cedricreatives.gumroad.com/",
   telegram: "https://t.me/+639662347991",
-  instagram: "https://www.instagram.com/echcedritan?utm_source=qr"
+  instagram: "https://www.instagram.com/echcedritan?utm_source=qr",
+  upwork: "https://www.upwork.com/freelancers/~017fa3373986e81303"
 };
 const posterTitles = {
   "36:76": "ThreeStack web design", "36:77": "Light Leak poster", "36:78": "Don't forget to have fun",
@@ -58,7 +59,7 @@ const linkedText = {
   "36:84":email, "36:87":email, "15:43":"#about", "15:107":"#creatives",
   "27:452":"#video", "29:608":"#web", "18:192":"#automation", "18:257":email,
   "24:326": projectLinks.threeStack, "24:319": projectLinks.impact,
-  "29:615":email, "29:619":projectLinks.facebook, "29:617":projectLinks.gumroad, "29:618":projectLinks.telegram, "29:616":projectLinks.instagram, "49:2522":"#home"
+  "29:615":email, "29:619":projectLinks.facebook, "29:617":projectLinks.gumroad, "29:618":projectLinks.telegram, "29:616":projectLinks.instagram, "contact-upwork":projectLinks.upwork, "49:2522":"#home"
 };
 const linkedAssets = {"15:72":"#video","53:3568":"#video","53:3567":"#web","53:3574":"#creatives",
   "49:2220":projectLinks.threeStack,
@@ -146,7 +147,7 @@ function ExternalLink({href,children,...props}) {
   const open=React.useContext(CaseStudyContext);
   const project=Object.entries(projectLinks).find(([,url])=>url===href)?.[0];
   const key=project==="threeStack"?"threestack":project;
-  if(open&&cases[key])return <button type="button" {...props} onClick={()=>open(key)}>{children}</button>;
+  if(open&&cases[key]&&!["facebook","gumroad"].includes(key))return <button type="button" {...props} onClick={()=>open(key)}>{children}</button>;
   const external=href?.startsWith("https://");
   return <a href={href} {...(external?{target:"_blank",rel:"noopener noreferrer"}:{})} {...props}>{children}</a>;
 }
@@ -225,12 +226,11 @@ function FigmaText({n,root,onUnavailable}) {
   },[n.id,content,isLikelySingle]);
   const Tag=headIds.has(n.id)?(n.id==="36:58"?"h1":"h2"):"div";
   const href=linkedText[n.id];
-  const isMissingSocial=n.id==="29:616";
   const body = fitted?.lines ? <>{fitted.lines.map(({line,style},i)=><span key={i} ref={i===0?textRef:undefined} className="fit-ink" style={{...base,...style,whiteSpace:"pre"}}>{line}{i<fitted.lines.length-1?" ":""}</span>)}</> : fitted ? <span ref={textRef} className="fit-ink" style={{...base,...fitted,whiteSpace:"pre"}}>{content}</span> : <span ref={textRef} style={base}>{content}</span>;
-  const inner = href ? <ExternalLink href={href} className="text-action">{body}</ExternalLink> : isMissingSocial ? <button className="text-action" onClick={()=>onUnavailable("This contact link has not been provided yet.")}>{body}</button> : body;
+  const inner = href ? <ExternalLink href={href} className="text-action">{body}</ExternalLink> : body;
   const rect=fitted?rb:b;
   const style={...boundsStyle(rect,root),justifyContent:n.textAlignVertical==="CENTER"?"center":n.textAlignVertical==="BOTTOM"?"flex-end":"flex-start",opacity:n.opacity??1};
-  return <Tag className={`layer figma-text ${fitted?"ink-fitted":""} ${href||isMissingSocial?"is-link":""}`} data-layer={n.id} data-animate={decorativeText.has(n.id)?"decorative":"text"} style={style} aria-hidden={decorativeText.has(n.id)||undefined}>{inner}</Tag>;
+  return <Tag className={`layer figma-text ${fitted?"ink-fitted":""} ${href?"is-link":""}`} data-layer={n.id} data-animate={decorativeText.has(n.id)?"decorative":"text"} style={style} aria-hidden={decorativeText.has(n.id)||undefined}>{inner}</Tag>;
 }
 
 function Artwork({n,root,onPreview,onUnavailable}) {
@@ -284,6 +284,14 @@ function Layer({n,root,onPreview,onUnavailable}) {
   return figmaMotion.tracks[n.id] ? <div className="motion-group" data-motion-group={n.id}>{children}</div> : children;
 }
 
+// Extend the original centered contact list by one line, using its Figma typography.
+const contactTemplate=node("29:618");
+const upworkContact={
+  ...contactTemplate,id:"contact-upwork",name:"UPWORK",characters:"UPWORK",
+  absoluteBoundingBox:{...contactTemplate.absoluteBoundingBox,x:685,y:contactTemplate.absoluteBoundingBox.y+41,width:100},
+  absoluteRenderBounds:{...contactTemplate.absoluteRenderBounds,x:685,y:contactTemplate.absoluteRenderBounds.y+41,width:100}
+};
+
 function DesktopCanvas({onPreview,onUnavailable}) {
   const ref=useRef(null);
   const [scale,setScale]=useState(1);
@@ -296,6 +304,7 @@ function DesktopCanvas({onPreview,onUnavailable}) {
     {design.roots.map(r=><section className="frame-shell" key={r.id} id={sectionIds[r.id]} data-section={sectionIds[r.id]} style={{height:(r.displayHeight??r.height)*scale}}>
       <div className={`figma-frame frame-${r.id.replace(":","-")}`} data-frame={r.id} style={{width:r.width,height:r.height,transform:`scale(${scale})`,...backgrounds(r)}}>
         {r.id==="18:173"?<VideoReel onPreview={onPreview}/>:(r.children||[]).map(n=><Layer key={n.id} n={n} root={r} onPreview={onPreview} onUnavailable={onUnavailable}/>)}
+        {r.id==="29:612"&&<FigmaText n={upworkContact} root={r} onUnavailable={onUnavailable}/>}
       </div>
     </section>)}
   </main>;
@@ -344,7 +353,7 @@ function MobilePortfolio({onPreview,onUnavailable}) {
     </section>
     <MobileStrip>{copy("18:192")}</MobileStrip>
     <section className="m-automation m-section" id="m-automation"><p className="m-label">Cedrick Echano Services</p><h2>{copy("18:200")}</h2><p className="m-script">{copy("18:253")}</p><WorkflowIllustration className="m-workflow-image" onPreview={onPreview}/><p>{copy("18:258")}</p><a className="m-contact-button" href={email}>Contact me</a></section>
-    <footer id="m-contact" className="m-contact"><h2>CONTACT</h2><a href={email}>{copy("29:615")}</a><nav><ExternalLink href={projectLinks.facebook}>FACEBOOK</ExternalLink><ExternalLink href={projectLinks.instagram}>INSTAGRAM</ExternalLink><ExternalLink href={projectLinks.gumroad}>GUMROAD</ExternalLink><ExternalLink href={projectLinks.telegram}>TELEGRAM</ExternalLink></nav><p>{copy("29:623")} {copy("29:624")} {copy("29:626")} <a href="#m-home" className="m-back-top">{copy("49:2522")}</a></p></footer>
+    <footer id="m-contact" className="m-contact"><h2>CONTACT</h2><a href={email}>{copy("29:615")}</a><nav><ExternalLink href={projectLinks.facebook}>FACEBOOK</ExternalLink><ExternalLink href={projectLinks.instagram}>INSTAGRAM</ExternalLink><ExternalLink href={projectLinks.gumroad}>GUMROAD</ExternalLink><ExternalLink href={projectLinks.telegram}>TELEGRAM</ExternalLink><ExternalLink href={projectLinks.upwork}>UPWORK</ExternalLink></nav><p>{copy("29:623")} {copy("29:624")} {copy("29:626")} <a href="#m-home" className="m-back-top">{copy("49:2522")}</a></p></footer>
   </main>;
 }
 
