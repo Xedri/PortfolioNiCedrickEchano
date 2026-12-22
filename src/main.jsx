@@ -224,7 +224,7 @@ function FigmaText({n,root,onUnavailable}) {
     };
     document.fonts.ready.then(fit);
     return ()=>{cancelled=true};
-  },[n.id,content,isLikelySingle]);
+  },[n.id,content,isLikelySingle,rb?.width,rb?.height,base.fontSize]);
   const Tag=headIds.has(n.id)?(n.id==="36:58"?"h1":"h2"):"div";
   const href=linkedText[n.id];
   const body = fitted?.lines ? <>{fitted.lines.map(({line,style},i)=><span key={i} ref={i===0?textRef:undefined} className="fit-ink" style={{...base,...style,whiteSpace:"pre"}}>{line}{i<fitted.lines.length-1?" ":""}</span>)}</> : fitted ? <span ref={textRef} className="fit-ink" style={{...base,...fitted,whiteSpace:"pre"}}>{content}</span> : <span ref={textRef} style={base}>{content}</span>;
@@ -243,7 +243,7 @@ function Artwork({n,root,onPreview,onUnavailable}) {
   const href=linkedAssets[n.id];
   const isPreview=!!previews[n.id];
   const missing=videoSlots.has(n.id);
-  const image=<img src={assetURL(n)} alt={assetAlt[n.id]||""} draggable="false" loading={root.id==="36:53"?"eager":"lazy"} style={{width:"100%",height:"100%",objectFit:"fill"}} />;
+  const image=<img src={assetURL(n)} alt={assetAlt[n.id]||""} draggable="false" loading={root.id==="36:53"?"eager":"lazy"} style={{width:"100%",height:"100%",objectFit:n.id==="36:56"?"cover":"fill",objectPosition:n.id==="36:56"?"center 44%":undefined}} />;
   const klass=`layer artwork ${href||isPreview||missing?"is-action":""} ${missing?"video-motion":""} ${posterTitles[n.id]?"poster-layer":""} ${webThumbnails.has(n.id)?"project-thumbnail":isPreview||n.id==="36:56"?"hover-picture":""}`;
   const attrs={style,className:klass,"data-layer":n.id,"data-animate":isPreview?"image":undefined};
   if(href)return <ExternalLink {...attrs} href={href} aria-label={href.startsWith("#")?`Go to ${href.slice(1)}`:href===gmailCompose?"Open Gmail to contact Cedrick":href===email?"Contact Cedrick":"Open project website"}>{image}</ExternalLink>;
@@ -293,6 +293,72 @@ const upworkContact={
   absoluteRenderBounds:{...contactTemplate.absoluteRenderBounds,x:685,y:contactTemplate.absoluteRenderBounds.y+41,width:100}
 };
 
+// Keep the original vertical composition, but redistribute it across the full
+// available width. Resize artwork and text proportionally, not with scaleX.
+function getHeroLayout(width, scale) {
+  const virtualWidth=width/scale, spread=virtualWidth/ROOT_WIDTH;
+  const expansion=Math.min(0.55,Math.max(0,spread-1));
+  const left=104*spread;
+  const portraitWidth=403*Math.min(spread,1.7);
+  const portraitX=1340*spread-portraitWidth;
+  const posterScale=1+expansion*.21;
+  const posterWidth=293*posterScale, posterHeight=382*posterScale;
+  const galleryWidth=Math.min(709*spread,posterWidth*3.6);
+  const posterY=252-(posterHeight-382)*.72;
+  const columns=width<1100?2:4;
+  const buttonHeight=Math.max(52,44/scale);
+  const buttonGap=Math.max(13,10/scale);
+  const buttonWidth=galleryWidth;
+  const serviceTop=934;
+  const height=Math.max(1024,serviceTop+buttonHeight*(columns===2?2:1)+(columns===2?buttonGap:0)+24);
+  const ctaWidth=Math.min(748*spread*.33,Math.max(224+expansion*52,150/scale));
+  const ctaHeight=Math.max(52,44/scale);
+  const ctaX=852*spread-ctaWidth;
+  const headerTextScale=Math.min(1+expansion*.46,(ctaX-left-20)/459);
+  const titleScale=1+expansion*.54;
+  return {virtualWidth,spread,expansion,scale,left,portraitX,portraitWidth,posterScale,posterWidth,posterY,galleryWidth,columns,buttonHeight,buttonGap,buttonWidth,serviceTop,height,ctaWidth,ctaHeight,ctaX,headerTextScale,titleScale};
+}
+
+// Reposition absolute Figma bounds together so glyph fitting and individual
+// poster hover targets still use the exact same visual geometry.
+function moveHeroLayer(n, x, y, sx=1, sy=sx, fontScale=sx) {
+  const anchor=n.absoluteRenderBounds||n.absoluteBoundingBox;
+  const translate=b=>b?{...b,x:x+(b.x-anchor.x)*sx,y:y+(b.y-anchor.y)*sy,width:b.width*sx,height:b.height*sy}:b;
+  return {...n,absoluteBoundingBox:translate(n.absoluteBoundingBox),absoluteRenderBounds:translate(n.absoluteRenderBounds),
+    ...(n.type==="TEXT"?{fontSize:n.fontSize*fontScale,lineHeight:n.lineHeight?.unit==="PIXELS"?{...n.lineHeight,value:n.lineHeight.value*fontScale}:n.lineHeight,letterSpacing:n.letterSpacing?.unit==="PIXELS"?{...n.letterSpacing,value:n.letterSpacing.value*fontScale}:n.letterSpacing}:{})};
+}
+
+function adaptHeroLayer(n,h) {
+  const rb=n.absoluteRenderBounds;
+  const f=h.expansion;
+  if(n.id==="36:56")return moveHeroLayer(n,h.portraitX,0,h.portraitWidth/403,h.height/1024);
+  if(["36:76","36:77","36:78","36:79","36:80"].includes(n.id)){
+    const i=Number(n.id.split(":")[1])-76;
+    return moveHeroLayer(n,h.left+(h.galleryWidth-h.posterWidth)*i/4,h.posterY,h.posterScale);
+  }
+  if(n.id==="36:83")return moveHeroLayer(n,h.left+1,114.18-(h.headerTextScale-1)*12,h.headerTextScale);
+  if(n.id==="36:84"){
+    const s=Math.min(1.7,Math.max(1+f*.36,13/(12.1*h.scale)));
+    return moveHeroLayer(n,h.left,152.31+(h.headerTextScale-1)*7,s);
+  }
+  if(n.id==="36:61")return moveHeroLayer(n,h.left+2,685.45-f*30,1+f*.22);
+  if(n.id==="36:58")return moveHeroLayer(n,h.left+1,732.5-f*33,h.titleScale);
+  if(n.id==="36:59")return moveHeroLayer(n,h.left+(rb.x-105.2)*h.titleScale,759.6-f*33+(rb.y-732.5)*(h.titleScale-1),h.titleScale);
+  if(n.id==="36:60")return moveHeroLayer(n,h.left,874.31,1+f*.64,1+f*.26,1+f*.26);
+  return n.children?{...n,children:n.children.map(c=>adaptHeroLayer(c,h))}:n;
+}
+
+const heroActionStyle={display:"flex",alignItems:"center",justifyContent:"center",background:"#283618",color:"#ffffe4",fontFamily:'"DM Sans", Arial, sans-serif',fontWeight:600,lineHeight:1.15,textAlign:"center",pointerEvents:"auto",whiteSpace:"nowrap",boxShadow:"inset 0 0 0 1px rgba(255,255,228,.12)"};
+function HeroContact({layout:h,scale}) {
+  return <ExternalLink href={gmailCompose} className="layer is-action" data-motion-group="36:85" style={{...heroActionStyle,left:h.ctaX,top:136-h.ctaHeight/2,width:h.ctaWidth,height:h.ctaHeight,fontSize:Math.max(17,15/scale),borderRadius:14}}>{copy("36:87")}</ExternalLink>;
+}
+function HeroServices({layout:h,scale}) {
+  const items=[["36:63","36:65"],["36:72","36:74"],["36:66","36:68"],["36:69","36:71"]];
+  return <nav aria-label="Explore services" style={{position:"absolute",left:h.left,top:h.serviceTop,width:h.buttonWidth,display:"grid",gridTemplateColumns:h.columns===2?"repeat(2,minmax(0,1fr))":"1.08fr 1.42fr 1.08fr .95fr",gap:h.buttonGap,pointerEvents:"none"}}>
+    {items.map(([group,id])=><a key={id} href={linkedText[id]} data-motion-group={group} style={{...heroActionStyle,minWidth:0,height:h.buttonHeight,fontSize:Math.max(16,(h.virtualWidth*scale>=1400?16:14)/scale),borderRadius:999,padding:"0 6px"}}>{copy(id)}</a>)}
+  </nav>;
+}
+
 function DesktopCanvas({onPreview,onUnavailable}) {
   const ref=useRef(null);
   const [viewport,setViewport]=useState({width:ROOT_WIDTH,height:1024});
@@ -318,16 +384,17 @@ function DesktopCanvas({onPreview,onUnavailable}) {
       // text, or interactive element. Other sections retain width-based scale.
       const displayHeight=r.displayHeight??r.height;
       const frameScale=isHero?Math.min(scale,viewport.height/displayHeight):scale;
-      const centeredLeft=isHero?Math.max(0,(viewport.width-r.width*frameScale)/2):0;
+      const heroLayout=isHero?getHeroLayout(viewport.width,frameScale):null;
       const heroHeader=isHero?node("36:81"):null;
       const heroTexture=isHero?node("36:88"):null;
-      const children=isHero?(r.children||[]).filter(n=>n.id!=="36:81"&&n.id!=="36:88"):(r.children||[]);
-      return <section className="frame-shell" key={r.id} id={sectionIds[r.id]} data-section={sectionIds[r.id]} style={{height:displayHeight*frameScale,...(isHero?backgrounds(r):{})}}>
+      const children=isHero?(r.children||[]).filter(n=>!["36:81","36:88","36:85","36:62"].includes(n.id)).map(n=>adaptHeroLayer(n,heroLayout)):(r.children||[]);
+      return <section className="frame-shell" key={r.id} id={sectionIds[r.id]} data-section={sectionIds[r.id]} style={{height:(heroLayout?.height??displayHeight)*frameScale,...(isHero?backgrounds(r):{})}}>
         {heroHeader&&<div className="figma-frame" aria-hidden="true" style={{width:r.width,height:r.height,transform:`scale(${scale},${frameScale})`,pointerEvents:"none"}}>
           <Layer n={heroHeader} root={r} onPreview={onPreview} onUnavailable={onUnavailable}/>
         </div>}
-        <div className={`figma-frame frame-${r.id.replace(":","-")}`} data-frame={r.id} style={{left:centeredLeft,width:r.width,height:r.height,transform:`scale(${frameScale})`,...(isHero?{}:backgrounds(r))}}>
+        <div className={`figma-frame frame-${r.id.replace(":","-")}`} data-frame={r.id} style={{left:0,width:heroLayout?.virtualWidth??r.width,height:heroLayout?.height??r.height,transform:`scale(${frameScale})`,...(isHero?{}:backgrounds(r))}}>
           {r.id==="18:173"?<VideoReel onPreview={onPreview}/>:children.map(n=><Layer key={n.id} n={n} root={r} onPreview={onPreview} onUnavailable={onUnavailable}/>)}
+          {heroLayout&&<><HeroContact layout={heroLayout} scale={frameScale}/><HeroServices layout={heroLayout} scale={frameScale}/></>}
           {r.id==="29:612"&&<FigmaText n={upworkContact} root={r} onUnavailable={onUnavailable}/>}
         </div>
         {heroTexture&&<img src={assetURL(heroTexture)} data-layer={heroTexture.id} alt="" aria-hidden="true" draggable="false" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"fill",pointerEvents:"none",userSelect:"none"}}/>}
@@ -343,10 +410,10 @@ function MobileImage({id,alt,onPreview,className=""}) {
 }
 function MobileStrip({children,id}) {return <div className="mobile-strip" id={id}>{children}</div>}
 function MobilePortfolio({onPreview,onUnavailable}) {
-  const go=(id,txt)=><a href={`#m-${id}`}>{txt}</a>;
+  const go=(id,txt)=><a href={`#m-${id}`} style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:44,fontSize:12,fontWeight:600,padding:"9px 14px"}}>{txt}</a>;
   return <main className="mobile-portfolio" aria-label="Portfolio">
     <section className="m-hero" id="m-home">
-      <header><div><b>{copy("36:83")}</b><a href={email}>{copy("36:84")}</a></div><ExternalLink className="pill" href={gmailCompose}>Open for Work</ExternalLink></header>
+      <header><div><b>{copy("36:83")}</b><a href={email}>{copy("36:84")}</a></div><ExternalLink className="pill" href={gmailCompose} style={{minHeight:44,fontSize:12,fontWeight:600,alignItems:"center",justifyContent:"center",padding:"9px 14px"}}>Open for Work</ExternalLink></header>
       <div className="m-hero-art">
         <div className="m-collage">{["36:76","36:77","36:78","36:79","36:80"].map(id=><MobileImage key={id} id={id} onPreview={onPreview}/>)}</div>
         <MobileImage id="36:56" className="m-portrait" alt="Cedrick Echano in his graduation gown"/>
