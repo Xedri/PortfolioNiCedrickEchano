@@ -337,3 +337,34 @@ h1,h2,h3,p{margin:0}
 .case-channel-profile>div{flex:1;min-width:100px}.case-channel-profile strong,.case-channel-profile>div>span{display:block}.case-channel-profile strong{font-size:19px}.case-channel-profile>div>span{font-size:12px;color:var(--case-muted)}
 .case-channel-profile a{text-decoration:none;white-space:nowrap}
 @media(max-width:760px){.m-featured-video .video-case-action{grid-row:auto;aspect-ratio:auto}.case-channel-profile .case-primary{font-size:11px}}
+
+/* Individual website preview hover zoom: animate the contents, not the Figma
+   layer or its parent. The original card boundaries, titles and dialogs stay put. */
+#web .project-thumbnail,
+#m-web .m-project .mobile-image-button,
+#m-web .m-mini-projects button{overflow:hidden}
+#web .project-thumbnail[data-layer="24:324"]{border-radius:7px}
+#web .project-thumbnail[data-layer="24:338"]{border-radius:21px}
+#web .project-thumbnail img,
+#m-web .m-project .mobile-image-button img,
+#m-web .m-mini-projects button:not(.github-banner) img,
+#web .github-banner>img,#web .github-banner-copy,
+#m-web .github-banner>img,#m-web .github-banner-copy{
+  scale:1;
+  transform-origin:center;
+  transition:scale .42s cubic-bezier(.2,.75,.2,1),filter .3s ease;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #web .project-thumbnail:hover img,
+  #m-web .m-project .mobile-image-button:hover img,
+  #m-web .m-mini-projects button:not(.github-banner):hover img{scale:1.09}
+  #web .github-banner:hover>img,#web .github-banner:hover .github-banner-copy,
+  #m-web .github-banner:hover>img,#m-web .github-banner:hover .github-banner-copy{scale:1.09}
+}
+@media (prefers-reduced-motion:no-preference){
+  #web .project-thumbnail:focus-visible img,
+  #m-web .m-project .mobile-image-button:focus-visible img,
+  #m-web .m-mini-projects button:not(.github-banner):focus-visible img,
+  #web .github-banner:focus-visible>img,#web .github-banner:focus-visible .github-banner-copy,
+  #m-web .github-banner:focus-visible>img,#m-web .github-banner:focus-visible .github-banner-copy{scale:1.09}
+}
