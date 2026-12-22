@@ -38,7 +38,8 @@ const projectLinks = {
   github: "https://github.com/Xedri",
   facebook: "https://www.facebook.com/Kuromakhopiaa",
   gumroad: "https://cedricreatives.gumroad.com/",
-  telegram: "https://t.me/+639662347991"
+  telegram: "https://t.me/+639662347991",
+  instagram: "https://www.instagram.com/echcedritan?utm_source=qr"
 };
 const posterTitles = {
   "36:76": "ThreeStack web design", "36:77": "Light Leak poster", "36:78": "Don't forget to have fun",
@@ -57,7 +58,7 @@ const linkedText = {
   "36:84":email, "36:87":email, "15:43":"#about", "15:107":"#creatives",
   "27:452":"#video", "29:608":"#web", "18:192":"#automation", "18:257":email,
   "24:326": projectLinks.threeStack, "24:319": projectLinks.impact,
-  "29:615":email, "29:619":projectLinks.facebook, "29:617":projectLinks.gumroad, "29:618":projectLinks.telegram, "49:2522":"#home"
+  "29:615":email, "29:619":projectLinks.facebook, "29:617":projectLinks.gumroad, "29:618":projectLinks.telegram, "29:616":projectLinks.instagram, "49:2522":"#home"
 };
 const linkedAssets = {"15:72":"#video","53:3568":"#video","53:3567":"#web","53:3574":"#creatives",
   "49:2220":projectLinks.threeStack,
@@ -343,7 +344,7 @@ function MobilePortfolio({onPreview,onUnavailable}) {
     </section>
     <MobileStrip>{copy("18:192")}</MobileStrip>
     <section className="m-automation m-section" id="m-automation"><p className="m-label">Cedrick Echano Services</p><h2>{copy("18:200")}</h2><p className="m-script">{copy("18:253")}</p><WorkflowIllustration className="m-workflow-image" onPreview={onPreview}/><p>{copy("18:258")}</p><a className="m-contact-button" href={email}>Contact me</a></section>
-    <footer id="m-contact" className="m-contact"><h2>CONTACT</h2><a href={email}>{copy("29:615")}</a><nav><ExternalLink href={projectLinks.facebook}>FACEBOOK</ExternalLink><button onClick={()=>onUnavailable("Instagram profile link has not been provided yet.")}>INSTAGRAM</button><ExternalLink href={projectLinks.gumroad}>GUMROAD</ExternalLink><ExternalLink href={projectLinks.telegram}>TELEGRAM</ExternalLink></nav><p>{copy("29:623")} {copy("29:624")} {copy("29:626")} <a href="#m-home" className="m-back-top">{copy("49:2522")}</a></p></footer>
+    <footer id="m-contact" className="m-contact"><h2>CONTACT</h2><a href={email}>{copy("29:615")}</a><nav><ExternalLink href={projectLinks.facebook}>FACEBOOK</ExternalLink><ExternalLink href={projectLinks.instagram}>INSTAGRAM</ExternalLink><ExternalLink href={projectLinks.gumroad}>GUMROAD</ExternalLink><ExternalLink href={projectLinks.telegram}>TELEGRAM</ExternalLink></nav><p>{copy("29:623")} {copy("29:624")} {copy("29:626")} <a href="#m-home" className="m-back-top">{copy("49:2522")}</a></p></footer>
   </main>;
 }
 
