@@ -402,10 +402,80 @@ function useMotion() {
     return ()=>{document.removeEventListener("click",click);ctx.revert();gsap.ticker.remove(tick);lenis.destroy()};
   },[]);
 }
+// Discourage casual copying without disabling media playback or ordinary links.
+// Public web assets still need to reach the browser; this is deterrence, not DRM.
+const mediaElements="img,video,picture";
+const mediaSurfaces=mediaElements+",.artwork,.featured-video,.video-reel-card,.case-media,.case-simple,.mobile-image-button,.m-about-poster,.m-hero-art,.github-banner,.m-mini-projects";
+function useMediaProtection(){
+  useLayoutEffect(()=>{
+    const protectedFrames=new WeakSet();
+    const protectElement=element=>{
+      if(element.matches("img,video"))element.setAttribute("draggable","false");
+      if(element.matches("video")){
+        const flags=new Set((element.getAttribute("controlslist")||"").split(/\s+/).filter(Boolean));
+        flags.add("nodownload");
+        element.setAttribute("controlslist",[...flags].join(" "));
+      }
+    };
+    const scan=root=>{
+      if(root instanceof Element&&root.matches(mediaElements))protectElement(root);
+      root.querySelectorAll?.("img,video").forEach(protectElement);
+    };
+    const targetOf=e=>e.target?.closest?e.target:e.target?.parentElement;
+    const stopDrag=e=>{
+      if(targetOf(e)?.closest(mediaSurfaces))e.preventDefault();
+    };
+    const stopMediaMenu=e=>{
+      const target=targetOf(e);
+      if(!target)return;
+      if(target.closest(mediaSurfaces)){e.preventDefault();return;}
+      // Preserve native context menus on regular links, text inputs and controls.
+      if(target.closest("a,button,input,textarea,select,[contenteditable]"))return;
+      // Desktop decorative Figma artwork can have pointer-events:none, so the
+      // click may land on its containing section rather than on the image.
+      const container=target.closest(".desktop-canvas");
+      if(container&&Array.from(container.querySelectorAll("img,video")).some(media=>{
+        const r=media.getBoundingClientRect();
+        return r.width>0&&r.height>0&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+      }))e.preventDefault();
+    };
+    const protectDocument=doc=>{
+      const style=doc.createElement("style");
+      style.textContent=`${mediaSurfaces}{-webkit-touch-callout:none;-webkit-user-drag:none} img,video,picture{user-select:none;-webkit-user-select:none}`;
+      doc.head?.appendChild(style);
+      doc.addEventListener("contextmenu",stopMediaMenu,true);
+      doc.addEventListener("dragstart",stopDrag,true);
+      scan(doc);
+      return ()=>{style.remove();doc.removeEventListener("contextmenu",stopMediaMenu,true);doc.removeEventListener("dragstart",stopDrag,true);};
+    };
+    const cleanup=protectDocument(document);
+    const protectFrame=frame=>{
+      try{
+        const doc=frame.contentDocument;
+        if(!doc?.head||protectedFrames.has(doc))return;
+        protectedFrames.add(doc);
+        // Project previews are same-origin, sandboxed static documents.
+        protectDocument(doc);
+      }catch{/* Cross-origin frames cannot be modified from the portfolio. */}
+    };
+    const frameLoad=e=>{if(e.target?.tagName==="IFRAME")protectFrame(e.target);};
+    document.addEventListener("load",frameLoad,true);
+    document.querySelectorAll("iframe").forEach(protectFrame);
+    const observer=new MutationObserver(records=>{
+      for(const record of records)for(const added of record.addedNodes){
+        if(added.nodeType===1)scan(added);
+      }
+    });
+    observer.observe(document.getElementById("root"),{subtree:true,childList:true});
+    return ()=>{observer.disconnect();document.removeEventListener("load",frameLoad,true);cleanup();};
+  },[]);
+}
+
 function App(){
   const [preview,setPreview]=useState(null);
   const show=(n,title)=>{const id=typeof n==='string'?n:caseForLayer[n?.id];setPreview(id&&cases[id]?{id}:{node:n,title});};
   const unavailable=message=>setPreview({title:"Not available yet",message});
+  useMediaProtection();
   useMotion();
   return <CaseStudyContext.Provider value={show}>
     <a href="#about" className="skip-link">Skip to portfolio content</a>
