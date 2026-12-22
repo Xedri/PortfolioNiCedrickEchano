@@ -65,7 +65,7 @@ h1,h2,h3,p{margin:0}
   .m-hero-copy>p:last-child{font-size:13px;max-width:38rem;margin-top:6px}
   .m-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
   .m-tags a{padding:5px 10px;background:#283618;color:#fff;border-radius:20px;font-size:10px}
-  .mobile-strip{display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(90deg,#d0aa87,#fffff0);padding:11px 15px;font-family:'Bonheur Royale',cursive;color:#382f20;font-size:25px;min-height:45px}
+  .mobile-strip{display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(90deg,var(--yellow),var(--cream));padding:11px 15px;font-family:'Bonheur Royale',cursive;color:var(--green);font-size:25px;min-height:45px}
   .m-section{padding:28px 18px 32px;display:grid;gap:16px}
   .m-section h2{font-family:Boldonse;font-weight:400;font-size:clamp(24px,6.5vw,36px);line-height:1.35;letter-spacing:-.035em}
   .m-section h3{font-family:Boldonse;font-weight:400;font-size:17px;line-height:1.55}
