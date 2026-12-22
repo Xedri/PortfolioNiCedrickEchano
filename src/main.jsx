@@ -36,8 +36,9 @@ const projectLinks = {
   threeStack: "https://threestack-website.echanocedrick.workers.dev",
   impact: "https://impact-travel-asia.onrender.com",
   github: "https://github.com/Xedri",
-  facebook: "https://www.facebook.com/profile.php?id=61596788699060",
-  gumroad: "https://cedricreatives.gumroad.com"
+  facebook: "https://www.facebook.com/Kuromakhopiaa",
+  gumroad: "https://cedricreatives.gumroad.com/",
+  telegram: "https://t.me/+639662347991"
 };
 const posterTitles = {
   "36:76": "ThreeStack web design", "36:77": "Light Leak poster", "36:78": "Don't forget to have fun",
@@ -56,7 +57,7 @@ const linkedText = {
   "36:84":email, "36:87":email, "15:43":"#about", "15:107":"#creatives",
   "27:452":"#video", "29:608":"#web", "18:192":"#automation", "18:257":email,
   "24:326": projectLinks.threeStack, "24:319": projectLinks.impact,
-  "29:615":email, "29:619":projectLinks.facebook, "29:617":projectLinks.gumroad, "49:2522":"#home"
+  "29:615":email, "29:619":projectLinks.facebook, "29:617":projectLinks.gumroad, "29:618":projectLinks.telegram, "49:2522":"#home"
 };
 const linkedAssets = {"15:72":"#video","53:3568":"#video","53:3567":"#web","53:3574":"#creatives",
   "49:2220":projectLinks.threeStack,
@@ -223,7 +224,7 @@ function FigmaText({n,root,onUnavailable}) {
   },[n.id,content,isLikelySingle]);
   const Tag=headIds.has(n.id)?(n.id==="36:58"?"h1":"h2"):"div";
   const href=linkedText[n.id];
-  const isMissingSocial=n.id==="29:616"||n.id==="29:618";
+  const isMissingSocial=n.id==="29:616";
   const body = fitted?.lines ? <>{fitted.lines.map(({line,style},i)=><span key={i} ref={i===0?textRef:undefined} className="fit-ink" style={{...base,...style,whiteSpace:"pre"}}>{line}{i<fitted.lines.length-1?" ":""}</span>)}</> : fitted ? <span ref={textRef} className="fit-ink" style={{...base,...fitted,whiteSpace:"pre"}}>{content}</span> : <span ref={textRef} style={base}>{content}</span>;
   const inner = href ? <ExternalLink href={href} className="text-action">{body}</ExternalLink> : isMissingSocial ? <button className="text-action" onClick={()=>onUnavailable("This contact link has not been provided yet.")}>{body}</button> : body;
   const rect=fitted?rb:b;
@@ -342,7 +343,7 @@ function MobilePortfolio({onPreview,onUnavailable}) {
     </section>
     <MobileStrip>{copy("18:192")}</MobileStrip>
     <section className="m-automation m-section" id="m-automation"><p className="m-label">Cedrick Echano Services</p><h2>{copy("18:200")}</h2><p className="m-script">{copy("18:253")}</p><WorkflowIllustration className="m-workflow-image" onPreview={onPreview}/><p>{copy("18:258")}</p><a className="m-contact-button" href={email}>Contact me</a></section>
-    <footer id="m-contact" className="m-contact"><h2>CONTACT</h2><a href={email}>{copy("29:615")}</a><nav><ExternalLink href={projectLinks.facebook}>FACEBOOK</ExternalLink><button onClick={()=>onUnavailable("Instagram profile link has not been provided yet.")}>INSTAGRAM</button><ExternalLink href={projectLinks.gumroad}>GUMROAD</ExternalLink><button onClick={()=>onUnavailable("Telegram profile link has not been provided yet.")}>TELEGRAM</button></nav><p>{copy("29:623")} {copy("29:624")} {copy("29:626")} <a href="#m-home" className="m-back-top">{copy("49:2522")}</a></p></footer>
+    <footer id="m-contact" className="m-contact"><h2>CONTACT</h2><a href={email}>{copy("29:615")}</a><nav><ExternalLink href={projectLinks.facebook}>FACEBOOK</ExternalLink><button onClick={()=>onUnavailable("Instagram profile link has not been provided yet.")}>INSTAGRAM</button><ExternalLink href={projectLinks.gumroad}>GUMROAD</ExternalLink><ExternalLink href={projectLinks.telegram}>TELEGRAM</ExternalLink></nav><p>{copy("29:623")} {copy("29:624")} {copy("29:626")} <a href="#m-home" className="m-back-top">{copy("49:2522")}</a></p></footer>
   </main>;
 }
 
