@@ -37,10 +37,9 @@ const projectLinks = {
   threeStack: "https://threestack-website.echanocedrick.workers.dev",
   impact: "https://impact-travel-asia.onrender.com",
   github: "https://github.com/Xedri",
-  facebook: "https://www.facebook.com/Kuromakhopiaa",
+  linkedin: "https://www.linkedin.com/in/cedrick-echano-311b18367/",
   gumroad: "https://cedricreatives.gumroad.com/",
   telegram: "https://t.me/+639662347991",
-  instagram: "https://www.instagram.com/echcedritan?utm_source=qr",
   upwork: "https://www.upwork.com/freelancers/~017fa3373986e81303"
 };
 const posterTitles = {
@@ -60,7 +59,7 @@ const linkedText = {
   "36:84":email, "36:87":gmailCompose, "15:43":"#about", "15:107":"#creatives",
   "27:452":"#video", "29:608":"#web", "18:192":"#automation", "18:257":email,
   "24:326": projectLinks.threeStack, "24:319": projectLinks.impact,
-  "29:615":email, "29:619":projectLinks.facebook, "29:617":projectLinks.gumroad, "29:618":projectLinks.telegram, "29:616":projectLinks.instagram, "contact-upwork":projectLinks.upwork, "49:2522":"#home"
+  "29:615":email, "29:619":projectLinks.linkedin, "29:617":projectLinks.gumroad, "29:618":projectLinks.telegram, "contact-upwork":projectLinks.upwork, "49:2522":"#home"
 };
 const linkedAssets = {"15:72":"#video","53:3568":"#video","53:3567":"#web","53:3574":"#creatives",
   "49:2220":projectLinks.threeStack,
@@ -273,7 +272,13 @@ function Layer({n,root,onPreview,onUnavailable}) {
     const fill=n.fills?.find(f=>f.type==="SOLID"&&f.visible!==false);
     return <div aria-hidden="true" className="layer motion-shape ambient-orb" data-layer={n.id} style={{...boundsStyle(n.absoluteBoundingBox,root),backgroundColor:rgba(fill?.color,fill?.opacity??1),opacity:n.opacity??1,borderRadius:"50%",filter:blur?`blur(${blur.radius/2}px)`:undefined}} />;
   }
-  if(n.type==="TEXT")return <FigmaText n={n} root={root} onUnavailable={onUnavailable}/>;
+  if(n.type==="TEXT"){
+    // Use one centered LinkedIn link instead of the former Facebook/Instagram rows.
+    if(n.id==="29:616")return null;
+    if(n.id==="29:619")n={...n,name:"LINKEDIN",characters:"LINKEDIN",absoluteBoundingBox:{...n.absoluteBoundingBox,x:675,width:120},absoluteRenderBounds:{...n.absoluteRenderBounds,x:675,width:120}};
+    if(["29:617","29:618"].includes(n.id))n={...n,absoluteBoundingBox:{...n.absoluteBoundingBox,y:n.absoluteBoundingBox.y-41},absoluteRenderBounds:{...n.absoluteRenderBounds,y:n.absoluteRenderBounds.y-41}};
+    return <FigmaText n={n} root={root} onUnavailable={onUnavailable}/>;
+  }
   if(n.asset)return <Artwork n={n} root={root} onPreview={onPreview} onUnavailable={onUnavailable}/>;
   const hasFill=Array.isArray(n.fills)&&n.fills.some(f=>f.visible!==false);
   const children=<>
@@ -285,12 +290,12 @@ function Layer({n,root,onPreview,onUnavailable}) {
   return figmaMotion.tracks[n.id] ? <div className="motion-group" data-motion-group={n.id}>{children}</div> : children;
 }
 
-// Extend the original centered contact list by one line, using its Figma typography.
+// Keep Upwork centered after the replacement of the two personal social links.
 const contactTemplate=node("29:618");
 const upworkContact={
   ...contactTemplate,id:"contact-upwork",name:"UPWORK",characters:"UPWORK",
-  absoluteBoundingBox:{...contactTemplate.absoluteBoundingBox,x:685,y:contactTemplate.absoluteBoundingBox.y+41,width:100},
-  absoluteRenderBounds:{...contactTemplate.absoluteRenderBounds,x:685,y:contactTemplate.absoluteRenderBounds.y+41,width:100}
+  absoluteBoundingBox:{...contactTemplate.absoluteBoundingBox,x:685,y:contactTemplate.absoluteBoundingBox.y,width:100},
+  absoluteRenderBounds:{...contactTemplate.absoluteRenderBounds,x:685,y:contactTemplate.absoluteRenderBounds.y,width:100}
 };
 
 // Keep the original vertical composition, but redistribute it across the full
@@ -446,7 +451,7 @@ function MobilePortfolio({onPreview,onUnavailable}) {
     </section>
     <MobileStrip>{copy("18:192")}</MobileStrip>
     <section className="m-automation m-section" id="m-automation"><p className="m-label">Cedrick Echano Services</p><h2>{copy("18:200")}</h2><p className="m-script">{copy("18:253")}</p><WorkflowIllustration className="m-workflow-image" onPreview={onPreview}/><p>{copy("18:258")}</p><a className="m-contact-button" href={email}>Contact me</a></section>
-    <footer id="m-contact" className="m-contact"><h2>CONTACT</h2><a href={email}>{copy("29:615")}</a><nav><ExternalLink href={projectLinks.facebook}>FACEBOOK</ExternalLink><ExternalLink href={projectLinks.instagram}>INSTAGRAM</ExternalLink><ExternalLink href={projectLinks.gumroad}>GUMROAD</ExternalLink><ExternalLink href={projectLinks.telegram}>TELEGRAM</ExternalLink><ExternalLink href={projectLinks.upwork}>UPWORK</ExternalLink></nav><p>{copy("29:623")} {copy("29:624")} {copy("29:626")} <a href="#m-home" className="m-back-top">{copy("49:2522")}</a></p></footer>
+    <footer id="m-contact" className="m-contact"><h2>CONTACT</h2><a href={email}>{copy("29:615")}</a><nav><ExternalLink href={projectLinks.linkedin}>LINKEDIN</ExternalLink><ExternalLink href={projectLinks.gumroad}>GUMROAD</ExternalLink><ExternalLink href={projectLinks.telegram}>TELEGRAM</ExternalLink><ExternalLink href={projectLinks.upwork}>UPWORK</ExternalLink></nav><p>{copy("29:623")} {copy("29:624")} {copy("29:626")} <a href="#m-home" className="m-back-top">{copy("49:2522")}</a></p></footer>
   </main>;
 }
 
