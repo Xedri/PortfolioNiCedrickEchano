@@ -353,14 +353,14 @@ function adaptHeroLayer(n,h) {
   return n.children?{...n,children:n.children.map(c=>adaptHeroLayer(c,h))}:n;
 }
 
-const heroActionStyle={display:"flex",alignItems:"center",justifyContent:"center",background:"#283618",color:"#ffffe4",fontFamily:'"DM Sans", Arial, sans-serif',fontWeight:600,lineHeight:1.15,textAlign:"center",pointerEvents:"auto",whiteSpace:"nowrap",boxShadow:"inset 0 0 0 1px rgba(255,255,228,.12)"};
+const heroActionStyle={display:"flex",alignItems:"center",justifyContent:"center",background:"var(--hero-action-bg,#283618)",color:"#ffffe4",fontFamily:'"DM Sans", Arial, sans-serif',fontWeight:600,lineHeight:1.15,textAlign:"center",pointerEvents:"auto",whiteSpace:"nowrap",boxShadow:"var(--hero-action-shadow,inset 0 0 0 1px rgba(255,255,228,.12))"};
 function HeroContact({layout:h,scale}) {
-  return <ExternalLink href={gmailCompose} className="layer is-action" data-motion-group="36:85" style={{...heroActionStyle,left:h.ctaX,top:136-h.ctaHeight/2,width:h.ctaWidth,height:h.ctaHeight,fontSize:Math.max(17,15/scale),borderRadius:14}}>{copy("36:87")}</ExternalLink>;
+  return <ExternalLink href={gmailCompose} className="layer is-action hero-action" data-motion-group="36:85" style={{...heroActionStyle,left:h.ctaX,top:136-h.ctaHeight/2,width:h.ctaWidth,height:h.ctaHeight,fontSize:Math.max(17,15/scale),borderRadius:14}}>{copy("36:87")}</ExternalLink>;
 }
 function HeroServices({layout:h,scale}) {
   const items=[["36:63","36:65"],["36:72","36:74"],["36:66","36:68"],["36:69","36:71"]];
   return <nav aria-label="Explore services" style={{position:"absolute",left:h.left,top:h.serviceTop,width:h.buttonWidth,display:"grid",gridTemplateColumns:h.columns===2?"repeat(2,minmax(0,1fr))":"1.08fr 1.42fr 1.08fr .95fr",gap:h.buttonGap,pointerEvents:"none"}}>
-    {items.map(([group,id])=><a key={id} href={linkedText[id]} data-motion-group={group} style={{...heroActionStyle,minWidth:0,height:h.buttonHeight,fontSize:Math.max(16,(h.virtualWidth*scale>=1400?16:14)/scale),borderRadius:999,padding:"0 6px"}}>{copy(id)}</a>)}
+    {items.map(([group,id])=><a key={id} href={linkedText[id]} className="hero-action" data-motion-group={group} style={{...heroActionStyle,minWidth:0,height:h.buttonHeight,fontSize:Math.max(16,(h.virtualWidth*scale>=1400?16:14)/scale),borderRadius:999,padding:"0 6px"}}>{copy(id)}</a>)}
   </nav>;
 }
 
@@ -569,6 +569,53 @@ function useMediaProtection(){
   },[]);
 }
 
+// A decorative, pointer-transparent cursor ring. Keep the native cursor visible
+// for text selection, accessibility, and browser/video controls.
+function InteractiveCursor(){
+  const ring=useRef(null);
+  useEffect(()=>{
+    const el=ring.current;
+    if(!el)return;
+    const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)");
+    const reducedMotion=window.matchMedia("(prefers-reduced-motion:reduce)");
+    const enabled=()=>finePointer.matches&&!reducedMotion.matches;
+    const hide=()=>el.classList.remove("is-visible","is-interactive","is-pressed");
+    const move=e=>{
+      if(!enabled()||e.pointerType==="touch"){hide();return;}
+      const target=e.target instanceof Element?e.target:null;
+      if(!target||target.closest("dialog,iframe,video,input,textarea,select,[contenteditable]")){hide();return;}
+      const interactive=target.closest('a[href],button:not(:disabled),[role="button"],[role="slider"],summary');
+      el.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0)`;
+      el.classList.toggle("is-interactive",!!interactive);
+      el.classList.add("is-visible");
+    };
+    const down=e=>{move(e);if(e.button===0&&el.classList.contains("is-visible"))el.classList.add("is-pressed");};
+    const up=()=>el.classList.remove("is-pressed");
+    const leave=e=>{if(!e.relatedTarget)hide();};
+    document.addEventListener("pointermove",move,{passive:true,capture:true});
+    document.addEventListener("pointerdown",down,{passive:true,capture:true});
+    document.addEventListener("pointerup",up,{passive:true,capture:true});
+    document.addEventListener("pointerout",leave,{passive:true,capture:true});
+    document.addEventListener("pointercancel",hide,{passive:true,capture:true});
+    document.addEventListener("visibilitychange",hide);
+    window.addEventListener("blur",hide);
+    finePointer.addEventListener("change",hide);
+    reducedMotion.addEventListener("change",hide);
+    return ()=>{
+      document.removeEventListener("pointermove",move,true);
+      document.removeEventListener("pointerdown",down,true);
+      document.removeEventListener("pointerup",up,true);
+      document.removeEventListener("pointerout",leave,true);
+      document.removeEventListener("pointercancel",hide,true);
+      document.removeEventListener("visibilitychange",hide);
+      window.removeEventListener("blur",hide);
+      finePointer.removeEventListener("change",hide);
+      reducedMotion.removeEventListener("change",hide);
+    };
+  },[]);
+  return <div ref={ring} className="portfolio-cursor" aria-hidden="true"/>;
+}
+
 function App(){
   const [preview,setPreview]=useState(null);
   const show=(n,title)=>{const id=typeof n==='string'?n:caseForLayer[n?.id];setPreview(id&&cases[id]?{id}:{node:n,title});};
@@ -580,6 +627,7 @@ function App(){
     <DesktopCanvas onPreview={show} onUnavailable={unavailable}/>
     <MobilePortfolio onPreview={show} onUnavailable={unavailable}/>
     <ProjectDialog preview={preview} close={()=>setPreview(null)}/>
+    <InteractiveCursor/>
   </CaseStudyContext.Provider>;
 }
 
