@@ -50,7 +50,7 @@ h1,h2,h3,p{margin:0}
   .m-hero header div{display:flex;flex-direction:column;min-width:0}
   .m-hero header b{font-size:clamp(13px,4vw,18px);color:#283618;font-weight:900;letter-spacing:.03em}
   .m-hero header a:not(.pill){font-size:10px;color:#283618}
-  .pill{display:inline-flex;background:#283618;border-radius:9px;color:#fff;padding:8px 12px;white-space:nowrap;font-size:10px}
+  .pill{display:inline-flex;background:var(--hero-action-bg,#283618);border-radius:9px;color:#fff;padding:8px 12px;white-space:nowrap;font-size:10px}
   .m-hero-art{display:grid;grid-template-columns:65% 35%;gap:6px;margin-top:20px;height:clamp(205px,62vw,365px);align-items:center}
   .m-collage{display:flex;align-items:center;height:100%;isolation:isolate;padding-right:6px}
   .m-collage button{width:36%;height:83%;flex-shrink:0;margin-left:-21%;border-radius:16px;overflow:hidden;box-shadow:0 4px 9px #0002;transition:transform .25s}
@@ -64,7 +64,7 @@ h1,h2,h3,p{margin:0}
   .m-hero-copy h1 span{font-family:Ballet,serif;color:#283618;font-size:.44em;letter-spacing:.02em;position:absolute;left:19%;top:42%;pointer-events:none}
   .m-hero-copy>p:last-child{font-size:13px;max-width:38rem;margin-top:6px}
   .m-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-  .m-tags a{padding:5px 10px;background:#283618;color:#fff;border-radius:20px;font-size:10px}
+  .m-tags a{padding:5px 10px;background:var(--hero-action-bg,#283618);color:#fff;border-radius:20px;font-size:10px}
   .mobile-strip{display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(90deg,var(--yellow),var(--cream));padding:11px 15px;font-family:'Bonheur Royale',cursive;color:var(--green);font-size:25px;min-height:45px}
   .m-section{padding:28px 18px 32px;display:grid;gap:16px}
   .m-section h2{font-family:Boldonse;font-weight:400;font-size:clamp(24px,6.5vw,36px);line-height:1.35;letter-spacing:-.035em}
@@ -367,4 +367,49 @@ h1,h2,h3,p{margin:0}
   #m-web .m-mini-projects button:not(.github-banner):focus-visible img,
   #web .github-banner:focus-visible>img,#web .github-banner:focus-visible .github-banner-copy,
   #m-web .github-banner:focus-visible>img,#m-web .github-banner:focus-visible .github-banner-copy{scale:1.09}
+}
+
+/* Interactive controls retain the original sizes and Figma motion transforms. */
+:where(a[href],button:not(:disabled),[role="button"],summary){cursor:pointer}
+:is(.hero-action,.m-hero .pill,.m-tags a){
+  --hero-action-bg:var(--green);
+  cursor:pointer;
+  transition:background-color .22s ease,box-shadow .22s ease;
+}
+:is(.hero-action,.m-hero .pill,.m-tags a):focus-visible{
+  --hero-action-bg:#606c38;
+  --hero-action-shadow:0 3px 10px #28361830,inset 0 0 0 1px #ffffe455;
+  box-shadow:var(--hero-action-shadow);
+}
+:is(.m-contact-button,.m-project>button:not(.mobile-image-button),.m-project>a){
+  transition:background-color .22s ease,color .22s ease,box-shadow .22s ease;
+}
+:is(.m-contact-button,.m-project>button:not(.mobile-image-button),.m-project>a):focus-visible{background:#eae988;color:#283618}
+@media(hover:hover) and (pointer:fine){
+  :is(.hero-action,.m-hero .pill,.m-tags a):hover{
+    --hero-action-bg:#606c38;
+    --hero-action-shadow:0 3px 10px #28361830,inset 0 0 0 1px #ffffe455;
+  box-shadow:var(--hero-action-shadow);
+  }
+  :is(.hero-action,.m-hero .pill,.m-tags a):active{--hero-action-bg:#45552b}
+  :is(.m-contact-button,.m-project>button:not(.mobile-image-button),.m-project>a):hover{
+    background:#eae988;color:#283618;box-shadow:0 3px 9px #28361822;
+  }
+  .m-service:hover{background:#ffffe4b3}
+  .video-reel-nav:hover,.case-primary:hover,.case-close:hover,.video-case-action:hover{background:#eae988;color:#283618}
+  .case-tabs button.is-current:hover{background:#606c38;border-color:#606c38}
+  .case-browser-bar button:hover{background:#eae988}
+  #m-contact nav a:hover{color:#606c38;text-decoration:underline}
+}
+.portfolio-cursor{display:none;position:fixed;inset:0 auto auto 0;width:0;height:0;z-index:9999;pointer-events:none;will-change:transform}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .portfolio-cursor{display:block}
+  .portfolio-cursor::after{
+    content:"";position:absolute;left:0;top:0;width:25px;height:25px;border:1.5px solid #606c38;border-radius:50%;
+    box-shadow:0 0 0 1px #ffffe4b8;opacity:0;transform:translate(-50%,-50%) scale(.8);
+    transition:transform .18s ease,opacity .15s ease,background-color .18s ease,border-color .18s ease;
+  }
+  .portfolio-cursor.is-visible::after{opacity:.75;transform:translate(-50%,-50%) scale(1)}
+  .portfolio-cursor.is-visible.is-interactive::after{opacity:1;transform:translate(-50%,-50%) scale(1.5);border-color:#283618;background:#eae98826}
+  .portfolio-cursor.is-visible.is-pressed::after{transform:translate(-50%,-50%) scale(.7);background:#eae98855}
 }
