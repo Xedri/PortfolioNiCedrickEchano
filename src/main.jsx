@@ -8,6 +8,7 @@ import figmaMotion from "./figma-motion.json";
 import { buildPrototypeTimeline } from "./prototype-motion.js";
 import { WorkflowIllustration } from "./workflow.jsx";
 import { installMotionEnhancements } from "./motion-enhancements.js";
+import { AddedDesktopSection, AddedMobileSection, installAddedSectionMotion } from "./new-sections.jsx";
 import { VideoReel, FeaturedVideo } from "./video-reel.jsx";
 import { cases, caseForLayer } from "./project-details.js";
 import { ProjectDialog, CaseStudyContext } from "./project-dialog.jsx";
@@ -24,12 +25,13 @@ function index(node) {
 }
 design.roots.forEach(index);
 const node = id => nodes.get(id);
-const copy = id => node(id)?.characters || "";
+const revisedCopy = {"36:71":"Social Media","18:192":"Grow Your Presence With"};
+const copy = id => revisedCopy[id] ?? node(id)?.characters ?? "";
 const sectionIds = {
   "36:53": "home", "15:42": "intro-strip", "15:44": "about", "15:106": "creatives-strip",
   "24:394": "creatives", "27:451": "video-strip", "15:91": "video",
   "18:165": "video-work-title", "18:173": "video-work", "29:607": "web-strip",
-  "22:263": "web", "18:191": "automation-strip", "18:197": "automation", "29:612": "contact", "29:621": "footer"
+  "22:263": "web", "18:191": "social-media-strip", "18:197": "social-media", "29:612": "contact", "29:621": "footer"
 };
 const email = "mailto:echanocedrick@gmail.com";
 const gmailCompose = "https://mail.google.com/mail/?view=cm&fs=1&to=echanocedrick%40gmail.com";
@@ -55,16 +57,16 @@ const previews = { ...posterTitles, "15:73": "Video editing channel", "15:81": "
 const videoSlots = new Set(["15:93","15:94","15:95","18:179","18:181","18:185","18:186"]);
 const bulletIds = new Set(Array.from({length:11},(_,i)=>`15:${56+i}`));
 const linkedText = {
-  "36:65":"#web", "36:68":"#web", "36:71":"#automation", "36:74":"#video",
-  "36:84":email, "36:87":gmailCompose, "15:43":"#about", "15:107":"#creatives",
-  "27:452":"#video", "29:608":"#web", "18:192":"#automation", "18:257":email,
+  "36:65":"#web", "36:68":"#web", "36:71":"#social-media", "36:74":"#video",
+  "36:84":email, "36:87":gmailCompose, "15:43":"#about-me", "15:107":"#creatives",
+  "27:452":"#video", "29:608":"#web", "18:192":"#social-media", "18:257":email,
   "24:326": projectLinks.threeStack, "24:319": projectLinks.impact,
   "29:615":email, "29:619":projectLinks.linkedin, "29:617":projectLinks.gumroad, "29:618":projectLinks.telegram, "contact-upwork":projectLinks.upwork, "49:2522":"#home"
 };
 const linkedAssets = {"15:72":"#video","53:3568":"#video","53:3567":"#web","53:3574":"#creatives",
   "49:2220":projectLinks.threeStack,
   "49:2211":projectLinks.impact, "18:255":email,
-  "36:86":gmailCompose,"36:64":"#web","36:67":"#web","36:70":"#automation","36:73":"#video"};
+  "36:86":gmailCompose,"36:64":"#web","36:67":"#web","36:70":"#social-media","36:73":"#video"};
 const headIds = new Set(["36:58","15:67","24:408","15:98","18:167","24:288","24:316","18:200","29:613"]);
 const decorativeText = new Set(["36:59","15:68"]);
 const assetAlt = { "36:56":"Cedrick Echano in his graduation gown", "18:198":"AI automation workflow in n8n", ...previews };
@@ -177,7 +179,7 @@ const referenceLines={
 function FigmaText({n,root,onUnavailable}) {
   const b=n.absoluteBoundingBox, rb=n.absoluteRenderBounds;
   const base=fontStyle(n);
-  let content=textCase(n.characters||"",n.textCase);
+  let content=textCase(revisedCopy[n.id] ?? n.characters ?? "",n.textCase);
   if(bulletIds.has(n.id))content="•  "+content;
   const textRef=useRef(null);
   const [fitted,setFitted]=useState(null);
@@ -384,6 +386,7 @@ function DesktopCanvas({onPreview,onUnavailable}) {
   const scale=viewport.width/ROOT_WIDTH;
   return <main ref={ref} className="desktop-canvas" aria-label="Portfolio">
     {design.roots.map(r=>{
+      if(r.id==="18:197")return <AddedDesktopSection key={r.id} kind="social" scale={scale}/>;
       const isHero=r.id==="36:53";
       // Fit the intro to both viewport dimensions without distorting any art,
       // text, or interactive element. Other sections retain width-based scale.
@@ -393,7 +396,7 @@ function DesktopCanvas({onPreview,onUnavailable}) {
       const heroHeader=isHero?node("36:81"):null;
       const heroTexture=isHero?node("36:88"):null;
       const children=isHero?(r.children||[]).filter(n=>!["36:81","36:88","36:85","36:62"].includes(n.id)).map(n=>adaptHeroLayer(n,heroLayout)):(r.children||[]);
-      return <section className="frame-shell" key={r.id} id={sectionIds[r.id]} data-section={sectionIds[r.id]} style={{height:(heroLayout?.height??displayHeight)*frameScale,...(isHero?backgrounds(r):{})}}>
+      return <React.Fragment key={r.id}><section className="frame-shell" id={sectionIds[r.id]} data-section={sectionIds[r.id]} style={{height:(heroLayout?.height??displayHeight)*frameScale,...(isHero?backgrounds(r):{})}}>
         {heroHeader&&<div className="figma-frame" aria-hidden="true" style={{width:r.width,height:r.height,transform:`scale(${scale},${frameScale})`,pointerEvents:"none"}}>
           <Layer n={heroHeader} root={r} onPreview={onPreview} onUnavailable={onUnavailable}/>
         </div>}
@@ -403,7 +406,7 @@ function DesktopCanvas({onPreview,onUnavailable}) {
           {r.id==="29:612"&&<FigmaText n={upworkContact} root={r} onUnavailable={onUnavailable}/>}
         </div>
         {heroTexture&&<img src={assetURL(heroTexture)} data-layer={heroTexture.id} alt="" aria-hidden="true" draggable="false" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"fill",pointerEvents:"none",userSelect:"none"}}/>}
-      </section>;
+      </section>{r.id==="15:42"&&<AddedDesktopSection kind="about" scale={scale}/>}</React.Fragment>;
     })}
   </main>;
 }
@@ -424,9 +427,10 @@ function MobilePortfolio({onPreview,onUnavailable}) {
         <MobileImage id="36:56" className="m-portrait" alt="Cedrick Echano in his graduation gown"/>
       </div>
       <div className="m-hero-copy"><p className="hello">{copy("36:61")}</p><h1>{copy("36:58")}<span aria-hidden="true">{copy("36:59")}</span></h1><p>{copy("36:60")}</p></div>
-      <nav className="m-tags">{go("web",copy("36:65"))}{go("video",copy("36:74"))}{go("web",copy("36:68"))}{go("automation",copy("36:71"))}</nav>
+      <nav className="m-tags">{go("web",copy("36:65"))}{go("video",copy("36:74"))}{go("web",copy("36:68"))}{go("social-media",copy("36:71"))}</nav>
     </section>
     <MobileStrip>{copy("15:43")}</MobileStrip>
+    <AddedMobileSection kind="about"/>
     <section className="m-about m-section" id="m-about">
       <article className="m-glass"><h2>{copy("15:67")}</h2><ul>{[...bulletIds].map(id=><li key={id}>{copy(id)}</li>)}</ul></article>
       <a href="#m-video" className="m-glass m-service"><MobileImage id="15:73"/><h3>{copy("15:74")}</h3><p>{copy("15:75")}</p><span aria-hidden="true">↗</span></a>
@@ -450,7 +454,7 @@ function MobilePortfolio({onPreview,onUnavailable}) {
       <div className="m-mini-projects">{[["24:338","24:340"],["24:337","24:343"]].map(([id,txt])=><button onClick={()=>onPreview(node(id),copy(txt))} key={id}><img src={assetURL(node(id))} alt=""/><strong>{copy(txt)}</strong></button>)}<GitHubBanner/></div>
     </section>
     <MobileStrip>{copy("18:192")}</MobileStrip>
-    <section className="m-automation m-section" id="m-automation"><p className="m-label">Cedrick Echano Services</p><h2>{copy("18:200")}</h2><p className="m-script">{copy("18:253")}</p><WorkflowIllustration className="m-workflow-image" onPreview={onPreview}/><p>{copy("18:258")}</p><a className="m-contact-button" href={email}>Contact me</a></section>
+    <AddedMobileSection kind="social"/>
     <footer id="m-contact" className="m-contact"><h2>CONTACT</h2><a href={email}>{copy("29:615")}</a><nav><ExternalLink href={projectLinks.linkedin}>LINKEDIN</ExternalLink><ExternalLink href={projectLinks.gumroad}>GUMROAD</ExternalLink><ExternalLink href={projectLinks.telegram}>TELEGRAM</ExternalLink><ExternalLink href={projectLinks.upwork}>UPWORK</ExternalLink></nav><p>{copy("29:623")} {copy("29:624")} {copy("29:626")} <a href="#m-home" className="m-back-top">{copy("49:2522")}</a></p></footer>
   </main>;
 }
@@ -464,6 +468,7 @@ function useMotion() {
     const tick=time=>lenis.raf(time*1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+    let cleanupAddedMotion;
     const ctx=gsap.context(()=>{
       const desktop=window.matchMedia("(min-width: 761px)").matches;
       if(desktop){
@@ -480,7 +485,7 @@ function useMotion() {
         });
       }else{
         gsap.from(".m-hero-art,.m-hero-copy,.m-tags",{opacity:0,y:16,duration:.7,stagger:.1,ease:"power2.out",scrollTrigger:{trigger:".m-hero",start:"top 92%",end:"bottom 8%",toggleActions:"play reverse play reverse"}});
-        gsap.utils.toArray(".m-section").forEach(section=>gsap.from(section.querySelectorAll("h2,.m-glass,.mobile-image-button"),{opacity:0,y:18,duration:.65,stagger:.045,scrollTrigger:{trigger:section,start:"top 92%",end:"bottom 8%",toggleActions:"play reverse play reverse"}}));
+        gsap.utils.toArray(".m-section:not(.m-added-section)").forEach(section=>gsap.from(section.querySelectorAll("h2,.m-glass,.mobile-image-button"),{opacity:0,y:18,duration:.65,stagger:.045,scrollTrigger:{trigger:section,start:"top 92%",end:"bottom 8%",toggleActions:"play reverse play reverse"}}));
         const stack=document.querySelector(".m-about-posters");
         if(stack){
           const fan=gsap.timeline({scrollTrigger:{trigger:stack,start:"top 92%",end:"bottom 8%",toggleActions:"play reverse play reverse"}});
@@ -489,6 +494,7 @@ function useMotion() {
         }
       }
       installMotionEnhancements(gsap,ScrollTrigger,desktop);
+      cleanupAddedMotion=installAddedSectionMotion(gsap,ScrollTrigger,desktop,figmaMotion.tracks);
     });
     const click=e=>{
       const a=e.target.closest('a[href^="#"]');if(!a)return;
@@ -497,7 +503,7 @@ function useMotion() {
     };
     document.addEventListener("click",click);
     document.fonts.ready.then(()=>ScrollTrigger.refresh());
-    return ()=>{document.removeEventListener("click",click);ctx.revert();gsap.ticker.remove(tick);lenis.destroy()};
+    return ()=>{document.removeEventListener("click",click);cleanupAddedMotion?.();ctx.revert();gsap.ticker.remove(tick);lenis.destroy()};
   },[]);
 }
 // Discourage casual copying without disabling media playback or ordinary links.
