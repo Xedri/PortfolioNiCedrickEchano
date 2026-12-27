@@ -24,6 +24,15 @@ function DecorativeMotion({kind}) {
   </div>;
 }
 
+const traits = ["Critical Thinking","Adaptability","Creativity"];
+function PortraitTraits({desktop=false}) {
+  return <div className="portrait-traits" role="group" aria-label="Personal strengths"
+    {...(desktop?{"data-layer":"added-about-traits","data-added-role":"media"}:{})}>
+    {traits.map((trait,index)=><span className={`portrait-trait portrait-trait-${index+1}`} key={trait}>
+      <span className="portrait-trait-pill">{trait}</span>
+    </span>)}
+  </div>;
+}
 function DesktopLayer({e,kind,index}) {
   const position=bounds(e), id=trackKey(kind,index);
   if(e.type==="rect")return <div aria-hidden="true" className="added-layer added-surface" style={{...position,background:e.fill||"transparent",opacity:e.opacity??1,borderRadius:e.r||0,border:e.stroke?`${e.sw||1}px solid ${e.stroke}`:undefined}}/>;
@@ -40,6 +49,7 @@ export function AddedDesktopSection({kind,scale}) {
     <div className="figma-frame added-frame" style={{width:p.w,height:p.h,transform:`scale(${scale})`,background:`linear-gradient(160deg,${p.gradient[0]},${p.gradient[1]})`}}>
       <DecorativeMotion kind={kind}/>
       {p.els.slice(0,-2).map((e,index)=><DesktopLayer key={index} e={e} kind={kind} index={index}/>)}
+      {kind==="about"&&<PortraitTraits desktop/>}
       <a className="added-layer added-cta hero-action" data-layer={trackKey(kind,"cta")} data-added-role="copy" href="#contact"
         style={{...bounds(ctaRect),borderRadius:ctaRect.r||999,fontSize:cta.size}}>{cta.text}</a>
     </div>
@@ -67,7 +77,7 @@ export function AddedMobileSection({kind}) {
     <div className="added-mobile-content">
       <MobileHeader t={t}/>
       {isAbout?<>
-        <figure className="added-mobile-portrait" data-mobile-reveal><img src="/assets/36-56.png" alt={photos["36-56.png"]} loading="lazy" draggable="false"/></figure>
+        <figure className="added-mobile-portrait" data-mobile-reveal><img src="/assets/36-56.png" alt={photos["36-56.png"]} loading="lazy" draggable="false"/><PortraitTraits/></figure>
         <div className="added-mobile-identity" data-mobile-reveal><strong>{t[3]}</strong><p>{t[4]}</p></div>
         <h3 className="added-mobile-lead" data-mobile-reveal>{t[5]}</h3>
         <p className="added-mobile-body" data-mobile-reveal>{t[6]}</p>
